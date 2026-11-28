@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primario: #163D2B;   /* Verde profundo: botones y carrito */
+  --color-lima: #A3E635;       /* Verde lima: hover y detalles cítricos */
+  --color-mango: #FFB703;      /* Amarillo mango: precios, badges y acentos */
+  --color-crema: #FFF8ED;      /* Blanco crema: fondo principal */
+  --color-tinta: #18221B;      /* Negro verdoso: tipografía principal */
+  --font-sans: 'Outfit', sans-serif;
+  --font-display: 'Pacifico', cursive;
+}
+
+body {
+  background-color: var(--color-crema);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+}
