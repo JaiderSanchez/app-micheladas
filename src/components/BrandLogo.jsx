@@ -9,23 +9,39 @@ export const BrandLogo = () => {
         animate={{ rotate: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 280, damping: 16 }}
         whileHover={{ rotate: [0, -5, 5, 0], transition: { duration: 0.5 } }}
-        className="w-14 h-14 rounded-2xl bg-primario border-2 border-lima shadow-md flex items-center justify-center shrink-0"
+        className="w-14 h-14 rounded-2xl bg-primario border-2 border-lima shadow-md flex items-center justify-center shrink-0 overflow-hidden"
       >
         <svg
           viewBox="0 0 64 64"
-          className="w-11 h-11 overflow-visible"
+          className="w-11 h-11"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Rodaja cítrica (lima / mango) */}
-          <motion.g
-            animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: 18, ease: 'linear' }}
-            style={{ originX: '44px', originY: '18px' }}
-          >
-            <circle cx="44" cy="18" r="10" fill="#FFB703" stroke="#FFF8ED" strokeWidth="2" />
-            <circle cx="44" cy="18" r="7.5" stroke="#163D2B" strokeWidth="1.2" strokeDasharray="3 2" />
-          </motion.g>
+          {/* Rodaja cítrica (lima / mango) girando sobre su propio centro */}
+          <g transform="translate(44, 18)">
+            <motion.g
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 18, ease: 'linear' }}
+              style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+            >
+              <circle
+                cx="0"
+                cy="0"
+                r="10"
+                fill="#FFB703"
+                stroke="#FFF8ED"
+                strokeWidth="2"
+              />
+              <circle
+                cx="0"
+                cy="0"
+                r="7.5"
+                stroke="#163D2B"
+                strokeWidth="1.2"
+                strokeDasharray="3 2"
+              />
+            </motion.g>
+          </g>
 
           {/* Copa / Vaso de michelada */}
           <path
@@ -51,7 +67,7 @@ export const BrandLogo = () => {
             fillOpacity="0.85"
           />
 
-          {/* Chispa de picante */}
+          {/* Chispa de picante latiendo en su sitio */}
           <motion.path
             d="M49 34C52.5 37 53 41.5 50.5 45C48 48.5 44 49.5 41 48.5C44.5 47 46.5 44 46.5 40.5C46.5 37.5 47.5 35.5 49 34Z"
             fill="#A3E635"
@@ -60,7 +76,7 @@ export const BrandLogo = () => {
             strokeLinejoin="round"
             animate={{ scale: [1, 1.12, 1] }}
             transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
-            style={{ originX: '47px', originY: '41px' }}
+            style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
           />
         </svg>
       </motion.div>

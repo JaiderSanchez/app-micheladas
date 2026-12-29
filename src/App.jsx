@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Flame, Citrus } from 'lucide-react';
 import { productos } from './data/productos';
 import { BrandLogo } from './components/BrandLogo';
-import { ProductCard } from './components/ProductCard';
 import { MobileCarousel } from './components/MobileCarousel';
+import { DeckCarousel } from './components/DeckCarousel';
 import { CartButton } from './components/CartButton';
 import { CartModal } from './components/CartModal';
 
@@ -31,58 +31,54 @@ function App() {
         {/* Sección de Micheladas Clásicas */}
         {clasicas.length > 0 && (
           <section>
+            {/* Título solo visible en móvil */}
             <motion.h2
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="text-2xl font-bold text-tinta mb-6 border-b border-tinta/15 pb-2 flex items-center gap-2"
+              className="md:hidden text-2xl font-bold text-tinta mb-6 border-b border-tinta/15 pb-2 flex items-center gap-2"
             >
               <Flame className="w-6 h-6 text-mango" /> Micheladas Clásicas
             </motion.h2>
 
-            {/* Vista Móvil: Carrusel */}
+            {/* Vista Móvil: Carrusel táctil */}
             <MobileCarousel items={clasicas} label="micheladas clásicas" />
 
-            {/* Vista Escritorio / Tablet: Grid */}
-            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {clasicas.map((producto, index) => (
-                <ProductCard
-                  key={producto.id}
-                  producto={producto}
-                  index={index}
-                />
-              ))}
-            </div>
+            {/* Vista Tablet / Escritorio: Carrusel tipo cartas */}
+            <DeckCarousel
+              items={clasicas}
+              title="Micheladas Clásicas"
+              icon={<Flame className="w-6 h-6 text-mango" />}
+              label="micheladas clásicas"
+            />
           </section>
         )}
 
         {/* Sección de Micheladas Especiales y Frutales */}
         {especiales.length > 0 && (
           <section>
+            {/* Título solo visible en móvil */}
             <motion.h2
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="text-2xl font-bold text-tinta mb-6 border-b border-tinta/15 pb-2 flex items-center gap-2"
+              className="md:hidden text-2xl font-bold text-tinta mb-6 border-b border-tinta/15 pb-2 flex items-center gap-2"
             >
               <Citrus className="w-6 h-6 text-primario" /> Especiales y Frutales
             </motion.h2>
 
-            {/* Vista Móvil: Carrusel */}
+            {/* Vista Móvil: Carrusel táctil */}
             <MobileCarousel items={especiales} label="micheladas especiales" />
 
-            {/* Vista Escritorio / Tablet: Grid */}
-            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {especiales.map((producto, index) => (
-                <ProductCard
-                  key={producto.id}
-                  producto={producto}
-                  index={index}
-                />
-              ))}
-            </div>
+            {/* Vista Tablet / Escritorio: Carrusel tipo cartas */}
+            <DeckCarousel
+              items={especiales}
+              title="Especiales y Frutales"
+              icon={<Citrus className="w-6 h-6 text-primario" />}
+              label="micheladas especiales"
+            />
           </section>
         )}
       </main>
