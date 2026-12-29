@@ -33,15 +33,12 @@ export const MobileCarousel = ({ items, label = 'productos' }) => {
   return (
     <div className="md:hidden relative select-none">
       {/* Ventana del carrusel */}
-      <div className="overflow-hidden rounded-2xl">
+      <div className="overflow-hidden rounded-2xl touch-pan-y">
         <motion.div
-          className="flex cursor-grab active:cursor-grabbing"
-          animate={{ x: `-${safeIndex * 100}%` }}
-          transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.25}
-          onDragEnd={handleDragEnd}
+            className="flex cursor-grab active:cursor-grabbing"
+            animate={{ x: `-${safeIndex * 100}%` }}
+            transition={{ type: 'spring', stiffness: 280, damping: 28 }}
+            onPanEnd={handleDragEnd}
         >
           {items.map((producto) => (
             <div key={producto.id} className="w-full shrink-0 px-1">
