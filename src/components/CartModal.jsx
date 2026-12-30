@@ -282,7 +282,7 @@ export const CartModal = ({ onClose }) => {
                     <strong>Nequi:</strong> 301 216 9853
                   </p>
                   <p className="text-tinta text-sm">
-                    <strong>Llave Bre-b:</strong> @llavebre-be
+                    <strong>Llave Bre-b:</strong> @dsd230
                   </p>
                   <p className="text-tinta/70 text-xs mt-2">
                     * Por favor, ten el comprobante listo para enviarlo por
