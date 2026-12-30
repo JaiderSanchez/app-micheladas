@@ -1,17 +1,36 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Citrus } from 'lucide-react';
+import { Flame, Citrus, Lock } from 'lucide-react';
 import { productos } from './data/productos';
 import { BrandLogo } from './components/BrandLogo';
 import { MobileCarousel } from './components/MobileCarousel';
 import { DeckCarousel } from './components/DeckCarousel';
 import { CartButton } from './components/CartButton';
 import { CartModal } from './components/CartModal';
+import { AdminLogin } from './components/AdminLogin';
 
 function App() {
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  useEffect(() => {
+    const handlePopState = () => setCurrentPath(window.location.pathname);
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateTo = (path) => {
+    window.history.pushState({}, '', path);
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (currentPath === '/login' || currentPath === '/admin') {
+    return <AdminLogin onBackToStore={() => navigateTo('/')} />;
+  }
+
   const clasicas = productos.filter((p) => p.categoria === 'clasicas');
   const especiales = productos.filter((p) => p.categoria === 'especiales');
-  const [isCartOpen, setIsCartOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-crema text-tinta p-4 md:p-8 max-w-7xl mx-auto font-sans relative pb-24">
@@ -31,7 +50,6 @@ function App() {
         {/* Sección de Micheladas Clásicas */}
         {clasicas.length > 0 && (
           <section>
-            {/* Título solo visible en móvil */}
             <motion.h2
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -42,10 +60,8 @@ function App() {
               <Flame className="w-6 h-6 text-mango" /> Micheladas Clásicas
             </motion.h2>
 
-            {/* Vista Móvil: Carrusel táctil */}
             <MobileCarousel items={clasicas} label="micheladas clásicas" />
 
-            {/* Vista Tablet / Escritorio: Carrusel tipo cartas */}
             <DeckCarousel
               items={clasicas}
               title="Micheladas Clásicas"
@@ -58,7 +74,6 @@ function App() {
         {/* Sección de Micheladas Especiales y Frutales */}
         {especiales.length > 0 && (
           <section>
-            {/* Título solo visible en móvil */}
             <motion.h2
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -69,10 +84,8 @@ function App() {
               <Citrus className="w-6 h-6 text-primario" /> Especiales y Frutales
             </motion.h2>
 
-            {/* Vista Móvil: Carrusel táctil */}
             <MobileCarousel items={especiales} label="micheladas especiales" />
 
-            {/* Vista Tablet / Escritorio: Carrusel tipo cartas */}
             <DeckCarousel
               items={especiales}
               title="Especiales y Frutales"
@@ -82,6 +95,18 @@ function App() {
           </section>
         )}
       </main>
+
+      {/* Enlace discreto para probar el acceso admin */}
+      <footer className="mt-16 pt-6 border-t border-tinta/10 flex justify-center md:justify-end">
+        <button
+          type="button"
+          onClick={() => navigateTo('/login')}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-tinta/50 hover:text-primario transition-colors cursor-pointer"
+        >
+          <Lock className="w-3.5 h-3.5" />
+          Acceso administrador
+        </button>
+      </footer>
 
       <CartButton onOpenCart={() => setIsCartOpen(true)} />
 
